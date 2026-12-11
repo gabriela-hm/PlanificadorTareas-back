@@ -3,7 +3,8 @@ package com.planificador.tareas.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-
+import java.util.ArrayList;
+import java.util.List;
 import java.time.LocalDate;
 
 @Entity
@@ -31,4 +32,13 @@ public class Task {
     @NotBlank(message = "La prioridad es obligatoria")
     @Column(nullable = false)
     private String prioridad;
+
+    @OneToMany(
+            mappedBy = "task",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    @OrderBy("position ASC, id ASC")
+    private List<Subtask> subtasks = new ArrayList<>();
+
 }
